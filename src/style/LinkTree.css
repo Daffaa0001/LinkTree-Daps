@@ -1,0 +1,225 @@
+/* Import Font Premium: Plus Jakarta Sans (Modern) & Fira Code (Coding) */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+/* Reset dasar */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #050505; /* Hitam pekat premium */
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* --- BACKGROUND ANIMATION (AURORA) --- */
+.linktree-body {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden; 
+}
+
+/* Bola Cahaya 1 (Cyan) */
+.blob-1 {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.25) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(80px); /* Blur sangat halus */
+  animation: moveBlob 20s infinite alternate ease-in-out;
+  z-index: 0;
+}
+
+/* Bola Cahaya 2 (Purple) */
+.blob-2 {
+  position: absolute;
+  bottom: -10%;
+  right: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(80px);
+  animation: moveBlob 25s infinite alternate-reverse ease-in-out;
+  z-index: 0;
+}
+
+@keyframes moveBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, 50px) scale(1.1); }
+}
+
+/* --- CARD STYLE (PREMIUM GLASS) --- */
+.linktree-card {
+  position: relative;
+  z-index: 10;
+  /* Kaca yang lebih bening dan modern */
+  background: rgba(255, 255, 255, 0.03); 
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 32px; /* Sudut lebih bulat */
+  padding: 50px 40px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8);
+  animation: fadeUp 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- PROFILE --- */
+.profile-section {
+  margin-bottom: 40px;
+}
+
+.profile-img-container {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 20px;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  /* Border Gradient Trick */
+  border: 3px solid transparent;
+  background: linear-gradient(#1e293b, #1e293b) padding-box,
+              linear-gradient(135deg, #06b6d4, #8b5cf6) border-box;
+  box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.5);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Hover Effect Profile */
+.profile-img-container:hover .profile-img {
+  transform: scale(1.08) rotate(-3deg);
+  box-shadow: 0 15px 40px -10px rgba(139, 92, 246, 0.5);
+}
+
+.status-dot {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  width: 18px;
+  height: 18px;
+  background-color: #10b981;
+  border: 3px solid #050505;
+  border-radius: 50%;
+  z-index: 20;
+}
+
+.profile-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.verified-icon {
+  color: #38bdf8;
+  width: 20px;
+  height: 20px;
+}
+
+.profile-bio {
+  font-family: 'Fira Code', monospace; /* Tetap font coding untuk identitas IT */
+  font-size: 0.8rem;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px 16px;
+  border-radius: 20px;
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* --- BUTTON LINKS --- */
+.links-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.link-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 18px 24px; 
+  background: rgba(255, 255, 255, 0.03);
+  color: #e2e8f0;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 18px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  overflow: hidden;
+}
+
+.link-icon {
+  margin-right: 15px;
+  font-size: 1.2rem;
+  opacity: 0.9;
+  transition: transform 0.4s ease;
+}
+
+/* Hover Effect: Naik pelan & border terang */
+.link-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.5);
+}
+
+.link-btn:hover .link-icon {
+  transform: scale(1.2);
+  color: #38bdf8;
+}
+
+/* Footer */
+.footer {
+  margin-top: 50px;
+  font-size: 0.75rem;
+  color: #64748b;
+  letter-spacing: 1px;
+}
+
+/* Responsif Mobile */
+@media (max-width: 480px) {
+  .linktree-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    padding: 0;
+  }
+  
+  .link-btn {
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
